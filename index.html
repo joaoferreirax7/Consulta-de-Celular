@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Consulta de Celular</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #a5e0fc;
+      margin: 0;
+      padding: 0;
+      
+    }
+
+    .layout {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      gap: 30px;
+      padding: 20px;
+    }
+
+    .side-img {
+      width: 120px;
+      height: auto;
+    }
+
+    .container {
+      background-color: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+   .esquerda
+   {
+    margin-right:200px ;
+    height: 500px;
+   margin-top: -800px;
+   }
+   .direita
+   {
+    margin-right: 400px;
+    height: 150px;
+    margin-top: -400px;
+   }
+    input {
+      padding: 12px;
+      width: 100%;
+      margin: 20px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 12px 24px;
+      background-color: #0072c6;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+   
+    #resultado {
+      margin-top: 25px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <!-- Imagem à esquerda -->
+    <img src="C:\Users\Aluno\Downloads\tell-Photoroom.png" alt="Imagem Esquerda" class="esquerda">
+
+    <!-- Conteúdo central -->
+    <div class="container">
+      <h2>Consulta de Situação do Celular</h2>
+      <input type="text" id="numeroSerie" placeholder="Digite o número de série ou IMEI">
+      <br>
+      <button onclick="consultar()">Consultar</button>
+      <div id="resultado"></div>
+    </div>
+
+    <!-- Imagem à direita -->
+    <img src="C:\Users\Aluno\Downloads\help-Photoroom.png" alt="Imagem Direita" class="direita">
+  </div>
+
+  <script>
+    function consultar() {
+      const numero = document.getElementById("numeroSerie").value.trim();
+      const resultado = document.getElementById("resultado");
+
+      const bloqueados = ["S1A3K9T8LQW2", "GX93WZP4TL87"];
+      const irregulares = ["ABCD1234XYZ7", "62481357906248"];
+
+      if (numero === "") {
+        resultado.innerText = "Por favor, digite um número válido.";
+        resultado.style.color = "red";
+      } else if (bloqueados.includes(numero)) {
+        resultado.innerText = "🔒 IMEI BLOQUEADO – Aparelho roubado ou perdido.";
+        resultado.style.color = "red";
+      } else if (irregulares.includes(numero)) {
+        resultado.innerText = "⚠️ IMEI IRREGULAR – Aparelho não homologado pela Anatel.";
+        resultado.style.color = "orange";
+      } else {
+        resultado.innerText = "✅ IMEI REGULAR – Aparelho está liberado para uso.";
+        resultado.style.color = "green";
+      }
+    }
+  </script>
+
+</body>
+</html>
